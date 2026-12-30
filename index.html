@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JKT48 PM — Weekly Ranking</title>
+<meta name="description" content="Ranking mingguan member JKT48 Private Message. Diperbarui otomatis tiap Senin.">
+<meta property="og:title" content="JKT48 PM — Weekly Ranking">
+<meta property="og:description" content="Ranking mingguan member JKT48 Private Message. Diperbarui otomatis tiap Senin.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c12;
+    --bg-soft: #10131c;
+    --panel: rgba(22, 26, 38, .72);
+    --panel-solid: #161a26;
+    --line: rgba(255, 255, 255, .08);
+    --line-strong: rgba(255, 255, 255, .14);
+    --text: #f3f5f9;
+    --muted: #8b93a7;
+    --accent: #ff2d6f;
+    --accent-2: #ff7a9c;
+    --gold: #ffcf5c;
+    --silver: #cfd6e4;
+    --bronze: #e39a6b;
+    --up: #3ddc97;
+    --down: #ff6b6b;
+    --radius: 18px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(900px 480px at 12% -8%, rgba(255, 45, 111, .22), transparent 60%),
+      radial-gradient(760px 420px at 92% 4%, rgba(96, 120, 255, .16), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(255, 45, 111, .10), transparent 60%);
+  }
+  a { color: inherit; }
+  img { display: block; }
+  button, input, select { font: inherit; color: inherit; }
+  .wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(10, 12, 18, .72);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; gap: 14px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), #b5174e);
+    box-shadow: 0 8px 22px rgba(255, 45, 111, .35);
+    font-size: 16px;
+  }
+  .brand small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 12px; white-space: nowrap;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--up); box-shadow: 0 0 0 4px rgba(61, 220, 151, .15); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(61, 220, 151, 0); } }
+  .ghost-btn {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; font-size: 12px; font-weight: 600; cursor: pointer; transition: .18s;
+  }
+  .ghost-btn:hover { border-color: var(--line-strong); background: #1a1f2d; }
+
+  /* Hero */
+  .hero { padding: 44px 0 8px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2);
+    background: rgba(255, 45, 111, .1); border: 1px solid rgba(255, 45, 111, .25);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  h1 { margin: 16px 0 10px; font-size: clamp(32px, 5vw, 54px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; }
+  h1 .grad { background: linear-gradient(100deg, #ff2d6f 0%, #ff8fb0 55%, #9db1ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { margin: 0; color: var(--muted); font-size: 15px; max-width: 640px; line-height: 1.6; }
+  .period-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; }
+  .stat {
+    position: relative; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px; backdrop-filter: blur(10px);
+  }
+  .stat::after { content: ''; position: absolute; inset: auto -30% -60% auto; width: 140px; height: 140px; background: radial-gradient(circle, rgba(255, 45, 111, .18), transparent 70%); }
+  .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .stat-value { margin-top: 8px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .stat-sub { margin-top: 2px; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Podium */
+  .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 14px; align-items: end; margin: 26px 0 0; }
+  .podium-card {
+    position: relative; text-align: center; padding: 22px 16px 20px;
+    background: linear-gradient(180deg, rgba(28, 33, 48, .9), rgba(18, 21, 31, .9));
+    border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .podium-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+  .podium-card.first { padding-top: 30px; border-color: rgba(255, 207, 92, .35); box-shadow: 0 24px 60px rgba(255, 45, 111, .16); }
+  .podium-card.first::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent)); }
+  .podium-card .glow { position: absolute; inset: -40% -20% auto; height: 220px; background: radial-gradient(closest-side, rgba(255, 45, 111, .22), transparent); pointer-events: none; }
+  .medal { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; font-size: 14px; margin-bottom: 10px; }
+  .rank-1 .medal { background: linear-gradient(135deg, #ffe08a, #f2b632); color: #4a2f00; box-shadow: 0 8px 22px rgba(255, 207, 92, .35); }
+  .rank-2 .medal { background: linear-gradient(135deg, #eef2fa, #aab4c8); color: #2a3142; }
+  .rank-3 .medal { background: linear-gradient(135deg, #f4b48a, #c97a4c); color: #3a1c0a; }
+  .p-avatar { position: relative; margin: 0 auto 12px; width: 84px; height: 84px; }
+  .podium-card.first .p-avatar { width: 104px; height: 104px; }
+  .p-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255, 255, 255, .12); background: #222838; aspect-ratio: 1 / 1; }
+  .row .avatar { object-fit: cover; aspect-ratio: 1 / 1; }
+  .podium-card .fallback { aspect-ratio: 1 / 1; }
+  .podium-card.first .p-avatar img { border-color: var(--gold); }
+  .p-avatar .fallback { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 22px; background: #222838; color: var(--muted); }
+  .p-name { font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
+  .podium-card.first .p-name { font-size: 18px; }
+  .p-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .p-msg { margin-top: 12px; display: inline-flex; align-items: baseline; gap: 5px; font-weight: 800; font-size: 20px; color: var(--accent-2); }
+  .podium-card.first .p-msg { font-size: 24px; color: var(--accent); }
+  .p-msg small { font-size: 11px; font-weight: 600; color: var(--muted); }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 34px 0 14px; }
+  .search-box { position: relative; flex: 1 1 240px; max-width: 360px; }
+  .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted); }
+  .search-box input {
+    width: 100%; padding: 11px 12px 11px 36px; border-radius: 12px;
+    background: var(--panel); border: 1px solid var(--line); outline: none; font-size: 13px; transition: .18s;
+  }
+  .search-box input:focus { border-color: rgba(255, 45, 111, .55); box-shadow: 0 0 0 4px rgba(255, 45, 111, .12); }
+  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 2px; }
+  .seg button {
+    border: 0; background: transparent; border-radius: 9px; padding: 8px 12px;
+    font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; transition: .18s; white-space: nowrap;
+  }
+  .seg button.active { background: #232a3c; color: var(--text); }
+  .count { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+  /* List */
+  .list { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; backdrop-filter: blur(10px); }
+  .list-head, .row { display: grid; grid-template-columns: 64px 1fr 150px 88px 70px; align-items: center; gap: 12px; padding: 12px 18px; }
+  .list-head { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .02); }
+  .row { border-bottom: 1px solid rgba(255, 255, 255, .05); transition: background .15s; }
+  .row:last-child { border-bottom: 0; }
+  .row:hover { background: rgba(255, 255, 255, .03); }
+  .row.top3 { background: linear-gradient(90deg, rgba(255, 45, 111, .07), transparent 45%); }
+  .rank { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .row.top3 .rank { color: var(--text); }
+  .member { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #222838; flex: 0 0 auto; border: 2px solid rgba(255, 255, 255, .08); }
+  .avatar-fb { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #222838; color: var(--muted); font-weight: 700; font-size: 13px; flex: 0 0 auto; }
+  .member-name { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .member-id { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .msgs { display: flex; flex-direction: column; gap: 6px; }
+  .msgs-num { font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .bar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #ff8fb0); transition: width .5s ease; }
+  .prev { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .delta { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .delta.same { color: var(--muted); }
+  .delta.new { color: var(--gold); }
+  .empty-state, .error-state { padding: 48px 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  .error-state b { display: block; color: var(--text); margin-bottom: 6px; font-size: 15px; }
+
+  /* Skeleton */
+  .sk { position: relative; overflow: hidden; background: rgba(255, 255, 255, .06); border-radius: 8px; }
+  .sk::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent); animation: shimmer 1.4s infinite; }
+  @keyframes shimmer { 100% { transform: translateX(100%); } }
+
+  footer { padding: 34px 0 44px; color: var(--muted); font-size: 12px; text-align: center; line-height: 1.7; }
+  footer a { color: var(--accent-2); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .list-head { display: none; }
+    .row { grid-template-columns: 44px 1fr 92px; gap: 10px; padding: 12px 14px; }
+    .prev { display: none; }
+    .delta { justify-self: end; }
+    .msgs { grid-column: 2 / -1; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 30px; }
+    .podium { grid-template-columns: 1fr; align-items: stretch; }
+    .podium-card.first { order: -1; }
+    .top-right .pill.hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">48</div>
+      <div>JKT48 PM <small>Weekly Ranking</small></div>
+    </div>
+    <div class="top-right">
+      <span class="pill hide-sm"><span class="dot" aria-hidden="true"></span><span id="updatedTop">Memuat…</span></span>
+      <button class="ghost-btn" id="refreshBtn" type="button" title="Muat ulang data">↻ Refresh</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="hero-badge">Live · Update tiap Senin</span>
+    <h1>Member paling aktif<br><span class="grad">minggu ini.</span></h1>
+    <p class="lede">Peringkat mingguan member JKT48 Private Message berdasarkan jumlah pesan. Data diambil otomatis dan disimpan sebagai snapshot publik.</p>
+    <div class="period-row">
+      <span class="pill">📅 <span id="period">Memuat periode…</span></span>
+      <span class="pill">🕒 <span id="updatedAt">Memuat…</span></span>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Statistik mingguan">
+    <div class="stat"><div class="stat-label">Member</div><div class="stat-value" id="statMembers">–</div><div class="stat-sub">ikut dalam ranking</div></div>
+    <div class="stat"><div class="stat-label">Total pesan</div><div class="stat-value" id="statTotal">–</div><div class="stat-sub">minggu ini</div></div>
+    <div class="stat"><div class="stat-label">Rata-rata</div><div class="stat-value" id="statAvg">–</div><div class="stat-sub">pesan per member</div></div>
+    <div class="stat"><div class="stat-label">Juara</div><div class="stat-value" id="statTop">–</div><div class="stat-sub" id="statTopSub">&nbsp;</div></div>
+  </section>
+
+  <section class="podium" id="podium" aria-label="Tiga besar"></section>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="search" type="search" placeholder="Cari nama atau ID member…" aria-label="Cari member">
+    </div>
+    <div class="seg" role="group" aria-label="Urutkan">
+      <button type="button" data-sort="rank" class="active">Ranking</button>
+      <button type="button" data-sort="messages">Pesan</button>
+      <button type="button" data-sort="name">Nama</button>
+      <button type="button" data-sort="delta">Perubahan</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <section class="list" aria-label="Tabel ranking">
+    <div class="list-head">
+      <span>#</span><span>Member</span><span>Pesan / minggu</span><span>Prev</span><span>Δ</span>
+    </div>
+    <div id="rows">
+      <div class="empty-state">Memuat ranking…</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sumber data publik JKT48 Private Message · Snapshot <code>data.json</code> diperbarui oleh GitHub Actions.<br>
+    <a href="https://github.com/Synxx12/JKT48PM-Weeklyrank" rel="noopener">GitHub Repository</a>
+  </div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { data: [], weekStart: null, weekEnd: null, updatedAt: null, query: '', sort: 'rank' };
+
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function initials(name) {
+  return (name || '?').replace(/JKT48/i, '').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?';
+}
+function fmtDateTime(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  return new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(d) + ' WIB';
+}
+function fmtDate(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  return new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+}
+function fmtNum(n) { return Number(n || 0).toLocaleString('id-ID'); }
+function deltaInfo(m) {
+  if (m.previous_rank === null || m.previous_rank === undefined) return { cls: 'new', text: 'NEW', value: 9999 };
+  const diff = Number(m.previous_rank) - Number(m.rank);
+  if (diff > 0) return { cls: 'up', text: '▲ +' + diff, value: diff };
+  if (diff < 0) return { cls: 'down', text: '▼ ' + Math.abs(diff), value: diff };
+  return { cls: 'same', text: '—', value: 0 };
+}
+function avatarHtml(m, cls) {
+  const src = m.profile_image || '';
+  if (!src) return `<div class="${cls}-fb">${esc(initials(m.name))}</div>`;
+  return `<img class="${cls}" src="${esc(src)}" alt="${esc(m.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'${cls}-fb\\'>${esc(initials(m.name))}</div>'">`;
+}
+
+async function load(force = false) {
+  if (!force && state.data.length) return;
+  try {
+    const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    state.data = (json.data || []).slice().sort((a, b) => a.rank - b.rank);
+    state.weekStart = json.weekStart;
+    state.weekEnd = json.weekEnd;
+    state.updatedAt = json.updatedAt;
+    render();
+  } catch (e) {
+    $('rows').innerHTML = `<div class="error-state"><b>Gagal memuat data</b>${esc(e.message)}</div>`;
+    $('updatedTop').textContent = 'Gagal memuat';
+  }
+}
+
+function render() {
+  const d = state.data;
+  const total = d.reduce((s, m) => s + (Number(m.messages_per_week) || 0), 0);
+  const top = d[0];
+
+  $('period').textContent = state.weekStart && state.weekEnd ? `${fmtDate(state.weekStart)} — ${fmtDate(state.weekEnd)}` : '-';
+  const upd = fmtDateTime(state.updatedAt);
+  $('updatedAt').textContent = upd;
+  $('updatedTop').textContent = 'Update ' + upd;
+
+  $('statMembers').textContent = fmtNum(d.length);
+  $('statTotal').textContent = fmtNum(total);
+  $('statAvg').textContent = d.length ? fmtNum(Math.round(total / d.length)) : '–';
+  $('statTop').textContent = top ? top.name.replace(/\s*JKT48\s*$/i, '') : '–';
+  $('statTopSub').textContent = top ? `${fmtNum(top.messages_per_week)} pesan` : '';
+
+  // Podium: 2 - 1 - 3
+  const podium = $('podium');
+  const order = [d[1], d[0], d[2]].filter(Boolean);
+  podium.innerHTML = order.map((m) => {
+    const isFirst = m.rank === 1;
+    return `<article class="podium-card rank-${m.rank}${isFirst ? ' first' : ''}">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="medal">${m.rank}</div>
+      <div class="p-avatar">${avatarHtml(m, 'p-avatar-img').replace('p-avatar-img-fb', 'fallback')}</div>
+      <div class="p-name">${esc(m.name)}</div>
+      <div class="p-sub">${esc(m.idol_id || '')}${m.generation ? ' · Gen ' + esc(m.generation) : ''}</div>
+      <div class="p-msg">${fmtNum(m.messages_per_week)} <small>pesan</small></div>
+    </article>`;
+  }).join('');
+
+  renderRows();
+}
+
+function visibleRows() {
+  const q = state.query.trim().toLowerCase();
+  let list = state.data.filter((m) => !q || [m.name, m.idol_id, m.given_name, m.family_name].some((v) => v && String(v).toLowerCase().includes(q)));
+  const max = Math.max(1, ...state.data.map((m) => Number(m.messages_per_week) || 0));
+  if (state.sort === 'messages') list = list.slice().sort((a, b) => (b.messages_per_week || 0) - (a.messages_per_week || 0) || a.rank - b.rank);
+  else if (state.sort === 'name') list = list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), 'id'));
+  else if (state.sort === 'delta') list = list.slice().sort((a, b) => deltaInfo(b).value - deltaInfo(a).value || a.rank - b.rank);
+  else list = list.slice().sort((a, b) => a.rank - b.rank);
+  return { list, max };
+}
+
+function renderRows() {
+  const { list, max } = visibleRows();
+  $('count').textContent = `${list.length} dari ${state.data.length} member`;
+  const box = $('rows');
+  if (!list.length) {
+    box.innerHTML = '<div class="empty-state">Tidak ada member yang cocok.</div>';
+    return;
+  }
+  box.innerHTML = list.map((m) => {
+    const dl = deltaInfo(m);
+    const pct = Math.max(2, Math.round(((Number(m.messages_per_week) || 0) / max) * 100));
+    return `<div class="row${m.rank <= 3 ? ' top3' : ''}">
+      <div class="rank">#${m.rank}</div>
+      <div class="member">
+        ${avatarHtml(m, 'avatar')}
+        <div style="min-width:0">
+          <div class="member-name">${esc(m.name)}</div>
+          <div class="member-id">${esc(m.idol_id || '')}</div>
+        </div>
+      </div>
+      <div class="msgs">
+        <span class="msgs-num">${fmtNum(m.messages_per_week)}</span>
+        <div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+      </div>
+      <div class="prev">${m.previous_rank ?? '–'}</div>
+      <div class="delta ${dl.cls}">${dl.text}</div>
+    </div>`;
+  }).join('');
+}
+
+let searchTimer;
+$('search').addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { state.query = e.target.value; renderRows(); }, 120);
+});
+document.querySelectorAll('.seg button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('active', b === btn));
+    state.sort = btn.dataset.sort;
+    renderRows();
+  });
+});
+$('refreshBtn').addEventListener('click', () => load(true));
+
+load();
+setInterval(() => load(true), 5 * 60 * 1000);
+</script>
+</body>
+</html>

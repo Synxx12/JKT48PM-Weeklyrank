@@ -1,0 +1,41 @@
+name: Update Weekly Ranking
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mingguan: Senin 07:00 WIB (00:00 UTC), setelah periode ranking berganti.
+    - cron: "0 0 * * 1"
+
+concurrency:
+  group: weekly-ranking
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch ranking & rebuild README
+        env:
+          JKT48_RANK_API: ${{ secrets.JKT48_RANK_API }}
+        run: node scripts/build.mjs
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md data.json avatars
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: update weekly ranking ($(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M WIB'))"
+            git push
+          fi
