@@ -4,7 +4,7 @@
 
 **Periode:** 21 Desember 2026 pukul 07.00 WIB — 27 Desember 2026 pukul 07.00 WIB
 
-**Diperbarui:** 30 Desember 2026 pukul 13.37 WIB
+**Diperbarui:** 30 Desember 2026 pukul 13.40 WIB
 
 [![Update](https://github.com/Synxx12/JKT48PM-Weeklyrank/actions/workflows/update.yml/badge.svg)](https://github.com/Synxx12/JKT48PM-Weeklyrank/actions/workflows/update.yml)
 ![Members](https://img.shields.io/badge/members-60-ff2d6f)
