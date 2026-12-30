@@ -6,8 +6,8 @@ permissions:
 on:
   workflow_dispatch:
   schedule:
-    # Mingguan: Senin 07:00 WIB (00:00 UTC), setelah periode ranking berganti.
-    - cron: "0 0 * * 1"
+    # Polling tiap 6 jam; siklus update API tidak pasti, commit hanya saat data berubah.
+    - cron: "0 */6 * * *"
 
 concurrency:
   group: weekly-ranking

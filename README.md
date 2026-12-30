@@ -109,4 +109,4 @@
 
 ---
 
-<sub>Diperbarui otomatis tiap Senin oleh GitHub Actions · data publik JKT48 PM · [Dashboard](https://synxx12.github.io/JKT48PM-Weeklyrank/)</sub>
+<sub>Diperbarui otomatis oleh GitHub Actions mengikuti update data · data publik JKT48 PM · [Dashboard](https://synxx12.github.io/JKT48PM-Weeklyrank/)</sub>

@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const API = process.env.JKT48_RANK_API;
 if (!API) throw new Error('Repository secret JKT48_RANK_API belum diset');
@@ -34,16 +34,32 @@ for (const m of raw) {
   rows.push({ ...m, profile_image: image });
 }
 
+const weekStart = rows[0].week_start ?? null;
+const weekEnd = rows[0].week_end ?? null;
+
+// Siklus update API tidak pasti; polling berkala tapi hanya catat perubahan data.
+let prev = null;
+try {
+  prev = JSON.parse(readFileSync('data.json', 'utf8'));
+} catch {
+  // belum ada snapshot sebelumnya
+}
+const same =
+  prev &&
+  prev.weekStart === weekStart &&
+  prev.weekEnd === weekEnd &&
+  JSON.stringify(prev.data) === JSON.stringify(rows);
+
 const snapshot = {
-  updatedAt: new Date().toISOString(),
-  weekStart: rows[0].week_start ?? null,
-  weekEnd: rows[0].week_end ?? null,
+  updatedAt: same ? prev.updatedAt : new Date().toISOString(),
+  weekStart,
+  weekEnd,
   data: rows,
 };
 
 writeFileSync('data.json', JSON.stringify(snapshot, null, 2) + '\n');
 writeFileSync('README.md', renderReadme(snapshot));
-console.log(`Updated README.md + data.json (${rows.length} members)`);
+console.log(`${same ? 'Tidak ada perubahan' : 'Updated README.md + data.json'} (${rows.length} members)`);
 
 function renderReadme({ updatedAt, weekStart, weekEnd, data }) {
   const fmt = (iso, withTime = true) => {
@@ -119,7 +135,7 @@ ${table}
 
 ---
 
-<sub>Diperbarui otomatis tiap Senin oleh GitHub Actions · data publik JKT48 PM · [Dashboard](https://synxx12.github.io/JKT48PM-Weeklyrank/)</sub>
+<sub>Diperbarui otomatis oleh GitHub Actions mengikuti update data · data publik JKT48 PM · [Dashboard](https://synxx12.github.io/JKT48PM-Weeklyrank/)</sub>
 `;
 }
 
